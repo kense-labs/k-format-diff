@@ -1,6 +1,6 @@
 # k-format-diff
 
-K0360 · 统一差异解析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0360 · 统一差异解析 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Unified Diff 区块 (@@ -old_s,old_c +new_s,new_c @@) 解析器，核验上下文/删除/新增行数与区块头声明精确一致，拒绝非法行前缀或计数漂移。
 
@@ -11,7 +11,7 @@ Unified Diff 区块 (@@ -old_s,old_c +new_s,new_c @@) 解析器，核验上下�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import format_diff;`：
 
 ```sh
-k add kense-labs/k-format-diff --version "^0.1.0"
+k add kense-labs/k-format-diff --version "^0.1.1"
 k lock
 k audit
 ```
