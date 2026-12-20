@@ -1,0 +1,8 @@
+{
+  "scope": "Unified Diff 区块 (@@ -old_s,old_c +new_s,new_c @@) 解析器，核验上下文/删除/新增行数与区块头声明精确一致，拒绝非法行前缀或计数漂移。",
+  "domain": "覆盖不同增删改行数、声明计数不符、缺失 @@ 头与非法行前缀共 32 组样本。",
+  "mutant": [
+    "if seen_old != old_cnt || seen_new != new_cnt {",
+    "if seen_old != old_cnt && seen_new != new_cnt {"
+  ]
+}
