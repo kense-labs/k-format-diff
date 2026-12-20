@@ -1,4 +1,4 @@
-namespace core;
+namespace format_diff_core;
 
 import std;
 

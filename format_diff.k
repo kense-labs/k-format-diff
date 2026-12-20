@@ -1,7 +1,7 @@
 namespace format_diff;
 
 import std;
-import .internal.core;
+import .internal.format_diff_core;
 
 struct DiffHunk {
     old_start: i64 = 0,
@@ -34,8 +34,8 @@ fn read_hunk(src: const u8[:], out: DiffHunk&) -> i64 {
     if !ok_sp || !starts_with(plus_new, "+") {
         return 1;
     }
-    let old_st, old_cnt, ok_o = core::parse_range(old_s);
-    let new_st, new_cnt, ok_n = core::parse_range(plus_new[1..]);
+    let old_st, old_cnt, ok_o = format_diff_core::parse_range(old_s);
+    let new_st, new_cnt, ok_n = format_diff_core::parse_range(plus_new[1..]);
     if !ok_o || !ok_n {
         return 1;
     }
