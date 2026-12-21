@@ -12,7 +12,7 @@ struct DiffHunk {
     deleted:   i64 = 0,
 }
 
-fn diff_diagnostic(rc: i64) -> const u8[:] {
+inline fn diff_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_hunk_header"; }
     if rc == 2 { return "invalid_line_prefix"; }
@@ -25,17 +25,17 @@ fn read_hunk(src: const u8[:], out: DiffHunk&) -> i64 {
     if !ok_nl || !starts_with(hdr, "@@ -") {
         return 1;
     }
-    let end_h = find(hdr[4..], " @@");
+    let end_h = format_diff_core::_k_find(format_diff_core::_k_sub(hdr, 4, hdr.len), " @@");
     if end_h <= 0 {
         return 1;
     }
-    let ranges = hdr[4..4 + end_h];
+    let ranges = format_diff_core::_k_sub(hdr, 4, 4 + end_h);
     let old_s, plus_new, ok_sp = split_once(ranges, ' ');
     if !ok_sp || !starts_with(plus_new, "+") {
         return 1;
     }
     let old_st, old_cnt, ok_o = format_diff_core::parse_range(old_s);
-    let new_st, new_cnt, ok_n = format_diff_core::parse_range(plus_new[1..]);
+    let new_st, new_cnt, ok_n = format_diff_core::parse_range(format_diff_core::_k_sub(plus_new, 1, plus_new.len));
     if !ok_o || !ok_n {
         return 1;
     }
