@@ -2,6 +2,13 @@
 
 All notable changes to `k-format-diff` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `format_hunk_header(h, out)`: serialize a `DiffHunk` range header `@@ -a,b +c,d @@`.
+- `count_hunks(patch)`: count `@@ -` hunk headers in a unified diff.
+- `net_line_delta(h)`: compute net line change (`added - deleted`).
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

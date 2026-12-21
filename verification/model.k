@@ -49,4 +49,10 @@ fn main() {
             }
         }
     }
+
+    let h2 = format_diff::DiffHunk { old_start: 1, old_count: 2, new_start: 1, new_count: 3, added: 2, deleted: 1 };
+    var hdr: u8[..63] = "";
+    let rcf = format_diff::format_hunk_header(h2, hdr);
+    let cnt = format_diff::count_hunks("@@ -1,1 +1,1 @@\n a\n@@ -2,1 +2,1 @@\n b\n");
+    law(idx, true, rcf == 0, hdr[..] == "@@ -1,2 +1,3 @@" && format_diff::net_line_delta(h2) == 1 && cnt == 2);
 }

@@ -3,8 +3,11 @@
 建议导入名为 `format_diff`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_hunk(input, options) -> Result
-diff_diagnostic(error) -> Diagnostic
+read_hunk(src, out) -> i64
+format_hunk_header(h, out) -> i64
+count_hunks(patch) -> i64
+net_line_delta(h) -> i64
+diff_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

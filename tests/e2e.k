@@ -18,5 +18,13 @@ fn main() {
     assert(format_diff::read_hunk("@@ -1,1 1,1 @@\n", h) == 1);
     assert(format_diff::read_hunk("@@ -x +1 @@\n", h) == 1);
     assert(format_diff::read_hunk("@@ -1 +1 @@\n\n ctx\n", h) == 0 && h.old_count == 1 && h.new_count == 1);
+
+    // format_hunk_header, count_hunks, net_line_delta
+    assert(format_diff::read_hunk(patch, h) == 0);
+    var hdr_buf: u8[..63] = "";
+    assert(format_diff::format_hunk_header(h, hdr_buf) == 0 && hdr_buf[..] == "@@ -1,2 +1,3 @@");
+    assert(format_diff::net_line_delta(h) == 1);
+    assert(format_diff::count_hunks("@@ -1,1 +1,1 @@\n a\n@@ -5,1 +5,1 @@\n b\n") == 2);
+
     print("E2E OK");
 }
