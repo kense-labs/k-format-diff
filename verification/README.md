@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `8120d83cbc7d4f993457d3b7cf78c84fb5deadf9`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `11055d92462c9edaa8f42feede43667adc542fb6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Unified Diff 区块 (@@ -old_s,old_c +new_s,new_c @@) 解析器，核验上下文/删除/新增行数与区块头声明精确一致，拒绝非法行前缀或计数漂移。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 4 个，为假的有 28 个。
+- [独立判据及枚举](model.k) 生成 33 个观察值，期望为真的有 5 个，为假的有 28 个。
 - 输入边界为覆盖不同增删改行数、声明计数不符、缺失 @@ 头与非法行前缀共 32 组样本。
-- 契约文件 SHA-256 为 `0d6bcb2f8732c9a37430c6071e2e39884222743871ee6bd6ecc02ae6523efb10`。
+- 契约文件 SHA-256 为 `deea62b3d61fb2429f108fa36ace661f65ced3e8bfaa9fd0ed4af9d89669e18b`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
-VERDICT: PASS
 states: 65 generated, 33 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=32 Evaluate=32
+VERDICT: PASS
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
 ```
 
