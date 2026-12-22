@@ -4,5 +4,12 @@
   "mutant": [
     "if seen_old != old_cnt || seen_new != new_cnt {",
     "if seen_old != old_cnt && seen_new != new_cnt {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 33,
+    "prefix": 32,
+    "previousFull": 32,
+    "previousSource": "8120d83cbc7d4f993457d3b7cf78c84fb5deadf9",
+    "preservedRowsSha256": "0d21fc08bdfb679b9f289d0f7d205ca4b0804bc02b593467928a8ab67d0dda34"
+  }
 }
